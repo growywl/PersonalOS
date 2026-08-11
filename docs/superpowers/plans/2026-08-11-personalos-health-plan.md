@@ -198,5 +198,5 @@ Expected: quick water, steps, meal, sleep, lab trend, reload persistence, and mo
 ```bash
 git add src/app src/features/health src/features/home e2e/health.spec.ts
 git commit -m "feat: complete Health dashboard"
-git push origin main
+git push -u origin feat/personalos-mvp
 ```

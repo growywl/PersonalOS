@@ -191,5 +191,5 @@ Expected: every command exits 0 with no skipped release smoke tests.
 ```bash
 git add README.md e2e/release-smoke.spec.ts
 git commit -m "test: verify PersonalOS MVP release"
-git push origin main
+git push -u origin feat/personalos-mvp
 ```

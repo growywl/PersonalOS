@@ -282,5 +282,5 @@ Expected: CRUD, filters, import, calculations, reload persistence, and mobile re
 ```bash
 git add src/app src/features/finance src/features/home e2e
 git commit -m "feat: complete Finance and Home insights"
-git push origin main
+git push -u origin feat/personalos-mvp
 ```

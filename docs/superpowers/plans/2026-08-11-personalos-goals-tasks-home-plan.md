@@ -254,5 +254,5 @@ Expected: task creation, goal linking, inline completion, reload persistence, an
 ```bash
 git add src/app/page.tsx src/features/home e2e/goals-tasks-home.spec.ts
 git commit -m "feat: build Home task and goal dashboard"
-git push origin main
+git push -u origin feat/personalos-mvp
 ```

@@ -38,6 +38,8 @@
 
 ### Task 1: Scaffold the tested application toolchain
 
+**Approved workflow exception:** Configuration and toolchain files may be created before the first failing UI test. All application behavior remains subject to strict red–green TDD.
+
 **Files:**
 - Create: `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `postcss.config.mjs`, `vitest.config.ts`, `playwright.config.ts`
 - Create: `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`
@@ -377,5 +379,5 @@ Expected: every command exits 0.
 ```bash
 git add README.md
 git commit -m "docs: add local development guide"
-git push origin main
+git push -u origin feat/personalos-mvp
 ```
