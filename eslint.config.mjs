@@ -5,5 +5,12 @@ import nextWebVitals from "eslint-config-next/core-web-vitals";
 export default defineConfig([
   ...nextWebVitals,
   ...nextTypeScript,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([
+    "**/.next/**",
+    "**/.pnpm-store/**",
+    "**/.worktrees/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
 ]);
