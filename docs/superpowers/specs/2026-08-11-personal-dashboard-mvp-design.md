@@ -15,6 +15,8 @@ PersonalOS is a single-user personal management dashboard focused on four destin
 
 The first release is a polished, fully interactive local-first MVP. It opens directly into one personal workspace with no authentication. Realistic seed data makes every dashboard useful on first launch, while user changes persist in browser storage.
 
+The interface language is English. Dates use concise English labels such as `11 Aug 2026`, values render in the user's local timezone, and THB amounts use the `฿` symbol.
+
 The MVP must answer four questions quickly:
 
 - What do I need to do today?
@@ -179,11 +181,11 @@ The `goalId` relationship is nullable. One goal may have many tasks.
 - `DailySteps`: date and steps.
 - `WaterLog`: timestamp and amount in milliliters.
 - `Meal`: meal type, description, optional calories, protein, carbohydrate, fat, fiber, and timestamp.
-- `SleepLog`: sleep date, bedtime, wake time, derived or entered duration, optional quality score, and notes.
+- `SleepLog`: sleep date, bedtime, wake time, calculated duration in minutes, optional quality score, and notes. Duration is always derived from bedtime and wake time, including overnight sleep.
 
 ### 6.4 Finance
 
-- `Transaction`: date, description, amount, type, category, account ID or display value, optional notes, and currency.
+- `Transaction`: date, description, amount, type, category, required `accountId`, optional notes, and currency.
 - `FinancialAccount`: name, account type, current value, and currency.
 - `InvestmentHolding`: asset name, optional ticker, asset type, quantity, average purchase price, current price, and currency.
 - `NetWorthSnapshot`: snapshot date, total assets, total liabilities, net worth, and currency context.
@@ -203,6 +205,7 @@ Derived values are calculated rather than persisted unless a dated historical sn
 - Unrealized gain or loss is current value − total cost.
 - Net worth is total assets − total liabilities.
 - Home snapshots derive directly from canonical module records.
+- A financial account with referenced transactions cannot be deleted until those transactions are reassigned or removed.
 
 ## 8. Daily Summary Provider
 
@@ -227,6 +230,8 @@ The import workflow is intentionally isolated from canonical transaction storage
 3. Map lets the user associate source columns with required and optional transaction fields.
 4. Validate applies field schemas, enumerations, date parsing, and amount parsing to every row.
 5. Import persists only rows that pass validation after explicit user confirmation.
+
+The user selects one existing destination account when the source file has no account column. A mapped account value must resolve to an existing account before its row can pass validation.
 
 Valid and invalid rows remain visually distinct. Each invalid row reports actionable field errors. Malformed rows are never silently skipped or automatically imported. Parser interfaces allow bank-specific statement parsers to be added later.
 
