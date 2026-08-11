@@ -2,6 +2,7 @@
 .worktrees/
 node_modules/
 .pnpm-store/
+next-env.d.ts
 .next/
 out/
 coverage/
